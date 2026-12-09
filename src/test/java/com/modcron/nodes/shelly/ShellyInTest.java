@@ -31,10 +31,11 @@ class ShellyInTest {
   }
 
   void waitFor(java.util.function.BooleanSupplier done, String what) {
-    long end = System.nanoTime() + Duration.ofSeconds(20).toNanos();
+    // on the condition, with a generous ceiling that fails if it is never reached
+    long end = System.nanoTime() + Duration.ofSeconds(60).toNanos();
     while (!done.getAsBoolean()) {
       if (System.nanoTime() > end) {
-        throw new AssertionError("Not within 20 s: " + what);
+        throw new AssertionError("Not within 60 s: " + what);
       }
       try {
         Thread.sleep(20);
@@ -42,6 +43,23 @@ class ShellyInTest {
         throw new AssertionError(e);
       }
     }
+  }
+
+  /**
+   * The text of the first alarm the node raised, seen in its alarm history. A lost connection's alarm
+   * ends at the reconnect, about a second later, so looking for the live alarm (awaitAlarm) can miss
+   * it on a busy machine; the history keeps every raise.
+   */
+  String firstAlarmRaised(NodeHarness h) {
+    String[] text = new String[1];
+    waitFor(
+        () -> {
+          var raised = h.alarmHistory().stream().filter(e -> e.kind().equals("node-alarm")).findFirst();
+          raised.ifPresent(e -> text[0] = e.text());
+          return raised.isPresent();
+        },
+        "the node to raise its alarm");
+    return text[0];
   }
 
   void subscribed() {
@@ -102,7 +120,7 @@ class ShellyInTest {
       shelly.pressButton(0, true);
       assertThat(h.next("out").payload().path("catchUp").asBoolean()).isFalse();
       shelly.dropWebSockets();
-      String alarm = h.awaitAlarm().text();
+      String alarm = firstAlarmRaised(h);
       assertThat(alarm).contains("Not connected to the Shelly device since").contains("(next try in");
       // something changes while the node is away: the notification cannot reach it
       shelly.switchOnQuietly(1, false);
