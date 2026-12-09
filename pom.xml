@@ -5,7 +5,7 @@
   <groupId>com.modcron</groupId>
   <!-- The plugin id (Modcron-Plugin-Id) is this artifact id: permanent. -->
   <artifactId>modcron-nodes-shelly</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
   <name>Modcron Shelly nodes</name>
   <description>Nodes for Shelly Gen2+ devices on your own network, no cloud: Shelly In (the device's notifications), Shelly Switch, Shelly Cover, Shelly Light and Shelly Call.</description>
   <url>https://github.com/modcron/modcron-nodes-shelly</url>
