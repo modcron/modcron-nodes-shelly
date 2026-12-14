@@ -41,6 +41,9 @@ import tools.jackson.databind.node.ObjectNode;
  * request, or drop its WebSockets.
  */
 final class StandInShelly implements AutoCloseable {
+
+  /** The most a frame from the node under test may carry: no test sends more. */
+  private static final long MOST_FRAME_BYTES = 1L << 20;
   static final JsonNodeFactory F = JsonNodeFactory.instance;
   static final JsonMapper JSON = JsonMapper.builder().build();
   static final String GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
@@ -562,15 +565,27 @@ final class StandInShelly implements AutoCloseable {
           break;
         }
         int b1 = in.read();
+        if (b1 < 0) {
+          break;
+        }
         int opcode = b0 & 0x0f;
         long len = b1 & 0x7f;
         if (len == 126) {
-          len = (in.read() << 8) | in.read();
+          int hi = in.read();
+          int lo = in.read();
+          if (hi < 0 || lo < 0) {
+            break;
+          }
+          len = (hi << 8) | lo;
         } else if (len == 127) {
           len = 0;
-          for (int i = 0; i < 8; i++) {
-            len = (len << 8) | in.read();
+          for (int i = 0; i < 8 && len >= 0; i++) {
+            int next = in.read();
+            len = next < 0 ? -1 : (len << 8) | next;
           }
+        }
+        if (len < 0 || len > MOST_FRAME_BYTES) {
+          break; // the stream ended inside the header, or a length no test sends
         }
         byte[] mask = (b1 & 0x80) != 0 ? in.readNBytes(4) : new byte[4];
         byte[] data = in.readNBytes((int) len);
