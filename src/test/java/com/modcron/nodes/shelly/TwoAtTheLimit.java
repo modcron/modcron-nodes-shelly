@@ -63,7 +63,7 @@ public final class TwoAtTheLimit {
         SmallServer server =
             SmallServer.start(
                 ShellyIn.class, ShellyCall.class, ShellyDevice.class, Once.class, Words.class)) {
-      System.out.println("Working memory: " + (server.workBytes() >> 20) + " MiB");
+      System.out.println("Working memory: " + (server.workBytes() >> 20) + " MB");
       server.service("dev", new ShellyDevice(shelly.host(), shelly.port(), null, 20));
       server.node("in", "shelly-in", Map.of("device", "dev")).toSink("in", "out");
       server.node("once-big", "shelly-limit-once", Map.of("bytes", Integer.toString(BIG)));
