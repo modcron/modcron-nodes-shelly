@@ -60,7 +60,7 @@ Each Modcron message has:
   is not locked out by a loop of wrong passwords.
 * A connection with no word from the device for the **silence limit** (60 s) gets a small question; if that too is
   unanswered, the connection is made again.
-* If the flow behind is full, notifications are dropped, counted, and said in the alarm; the node keeps listening.
+* If the nodes after it are full, notifications are dropped, counted, and said in the alarm; the node keeps listening.
 
 ### The nodes that send
 

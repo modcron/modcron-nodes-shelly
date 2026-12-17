@@ -322,7 +322,7 @@ public class ShellyIn implements TriggerNode<ShellyIn.Config> {
       host.log().warn("The flow is full: " + n + " notification(s) from the Shelly device dropped so far.");
     }
     busyTrouble =
-        "The flow behind Shelly In is full: "
+        "The nodes after Shelly In are full: "
             + n
             + " notification"
             + (n == 1 ? "" : "s")
