@@ -27,7 +27,7 @@ import tools.jackson.databind.node.ObjectNode;
             + " result to the result path. For everything the Shelly Switch, Cover and Light nodes"
             + " do not do. Methods that only read (a name starting Get or List) are sent even when"
             + " simulated; every other method is taken to change something, and a simulated run"
-            + " only says what it would send. A reply over 1 MiB is refused in words."
+            + " only says what it would send. A reply over 1 MB is refused in words."
             + Help.SAFETY
             + Help.NOT_TRIED)
 public class ShellyCall extends Controlling<ShellyCall.Config> {

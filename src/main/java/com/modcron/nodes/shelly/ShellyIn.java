@@ -473,7 +473,7 @@ public class ShellyIn implements TriggerNode<ShellyIn.Config> {
           end(
               "The device's status is larger than "
                   + MAX_FRAME / 1024 / 1024
-                  + " MiB, more than this node takes.");
+                  + " MB, more than this node takes.");
           return;
         }
         host.log().warn("Dropped a notification of " + text.length() + " characters: over " + MAX_FRAME + ".");
