@@ -78,7 +78,7 @@ Each writes `{ device, component, method, params, result }` to the result path (
   has switch:0, switch:1."), as is a method it does not have, a wrong or missing password, a device that cannot be
   reached, and a Gen1 device.
 * **Sizes:** a reply over 1 MB is refused in words (and, for a changing call, said to have possibly been carried
-  out). The limit test runs Shelly In with a burst of 1,000 notifications and a reply at the limit at once on a 128 MB
+  out). The limit test runs Shelly In with a burst of 1,000 notifications and a reply at the limit at once on a 512 MB
   heap.
 * Ids, seconds, positions and the method can use `{{path}}` from the Modcron message.
 
