@@ -17,7 +17,7 @@ import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
- * The limit test's work, run by {@link LimitTest} in a JVM of its own at 128 MB, the smallest
+ * The limit test's work, run by {@link LimitTest} in a JVM of its own at 128 MB, a small
  * server: in a real engine with working memory sized as a server sizes it ({@link SmallServer}),
  * two at once: Shelly In with a burst of 1,000 notifications, and Shelly Call reading a reply as
  * large as it takes (about 1 MB, under its 1 MiB cap) while a second call asks for one over the cap

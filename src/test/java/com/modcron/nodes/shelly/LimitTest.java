@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
- * The limit test: on the smallest server (a 128 MB heap, working memory as a server sizes it), two
+ * The limit test: on a small server (a 128 MB heap, working memory as a server sizes it), two
  * at once, Shelly In with a burst of 1,000 notifications and Shelly Call reading a reply as large
  * as it takes while another is refused for being larger, end in a result or a refusal in words,
  * never an exit.
