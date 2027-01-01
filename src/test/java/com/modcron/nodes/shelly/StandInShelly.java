@@ -137,7 +137,7 @@ final class StandInShelly implements AutoCloseable {
     return s;
   }
 
-  // ------------------------------------------------------------------ pushing
+  // pushing
 
   /** Sends a NotifyStatus for one component to every subscribed WebSocket. */
   void notifyStatus(String component, ObjectNode change) {
@@ -193,7 +193,7 @@ final class StandInShelly implements AutoCloseable {
     }
   }
 
-  // ------------------------------------------------------------------ the server
+  // the server
 
   private void accept() {
     while (!server.isClosed()) {
@@ -261,7 +261,7 @@ final class StandInShelly implements AutoCloseable {
     return new Req(rl[0], target, q < 0 ? target : target.substring(0, q), h, body);
   }
 
-  // ------------------------------------------------------------------ HTTP
+  // HTTP
 
   private void http(Socket s, OutputStream out, Req r) throws IOException {
     httpCalls++;
@@ -365,7 +365,7 @@ final class StandInShelly implements AutoCloseable {
     out.flush();
   }
 
-  // ------------------------------------------------------------------ digest
+  // digest
 
   private synchronized String freshNonce() {
     byte[] raw = new byte[12];
@@ -437,7 +437,7 @@ final class StandInShelly implements AutoCloseable {
         && "SHA-256".equals(a.path("algorithm").asString(""));
   }
 
-  // ------------------------------------------------------------------ methods
+  // methods
 
   private record Err(int code, String message) {}
 
@@ -504,7 +504,7 @@ final class StandInShelly implements AutoCloseable {
     }
   }
 
-  // ------------------------------------------------------------------ WebSocket
+  // WebSocket
 
   private final class Ws {
     final Socket socket;

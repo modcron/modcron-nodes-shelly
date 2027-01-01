@@ -182,7 +182,7 @@ public class ShellyIn implements TriggerNode<ShellyIn.Config> {
     return problems;
   }
 
-  // ------------------------------------------------------------------ the connection loop
+  // the connection loop
 
   /** How one connection to the device ended. */
   private record Outcome(String reason, boolean slow, boolean wasUp, Duration lasted) {}
@@ -304,7 +304,7 @@ public class ShellyIn implements TriggerNode<ShellyIn.Config> {
     return c.silenceLimitSeconds() == null ? 60 : c.silenceLimitSeconds();
   }
 
-  // ------------------------------------------------------------------ alarms
+  // alarms
 
   private synchronized void trouble(TriggerHost<Config> host, String connection) {
     connectionTrouble = connection;
@@ -354,7 +354,7 @@ public class ShellyIn implements TriggerNode<ShellyIn.Config> {
     }
   }
 
-  // ------------------------------------------------------------------ one WebSocket connection
+  // one WebSocket connection
 
   /** One connection: signs in, says hello (which also subscribes to notifications), and relays. */
   private final class Session implements WebSocketHandler {

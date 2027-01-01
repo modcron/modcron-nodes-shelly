@@ -124,7 +124,7 @@ final class Rpc implements AutoCloseable {
     }
   }
 
-  // ------------------------------------------------------------------ who is it
+  // who is it
 
   /**
    * Asks the device what it is ({@code /shelly}, which needs no password) and refuses anything
@@ -185,7 +185,7 @@ final class Rpc implements AutoCloseable {
     return identity;
   }
 
-  // ------------------------------------------------------------------ calls
+  // calls
 
   /**
    * Calls a method on the device and returns its result (JSON null when it has none).
@@ -290,7 +290,7 @@ final class Rpc implements AutoCloseable {
     return keys;
   }
 
-  // ------------------------------------------------------------------ signing in
+  // signing in
 
   /** The Authorization header for the next call, asking the device for a challenge if needed. */
   private String authorization() throws NodeError {
@@ -372,7 +372,7 @@ final class Rpc implements AutoCloseable {
     return probeClient;
   }
 
-  // ------------------------------------------------------------------ words
+  // words
 
   NodeError needsPassword() {
     return new Misconfigured(

@@ -31,7 +31,7 @@ class CoverLightCallTest {
     }
   }
 
-  // ------------------------------------------------------------------ cover
+  // cover
 
   @Test
   void coverOpensClosesStopsAndGoesToAPosition() {
@@ -56,7 +56,7 @@ class CoverLightCallTest {
     }
   }
 
-  // ------------------------------------------------------------------ light
+  // light
 
   @Test
   void lightOnOffToggleAndBrightness() {
@@ -79,7 +79,7 @@ class CoverLightCallTest {
     }
   }
 
-  // ------------------------------------------------------------------ call
+  // call
 
   @Test
   void callSendsAnyMethodWithParameters() {
